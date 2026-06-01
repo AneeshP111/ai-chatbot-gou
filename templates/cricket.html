@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Expert Chatbot</title>
+    <!-- Import Google Fonts (Poppins & Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/cricket_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-theme">
+
+    <div class="cricket-bg-overlay"></div>
+
+    <div class="chat-wrapper">
+        <header>
+            <div class="logo-container">
+                <span class="cricket-icon-badge">
+                    <i class="fas fa-baseball-bat-ball"></i>
+                </span>
+                <div>
+                    <h2>CreaseAI</h2>
+                    <p class="subtitle">Your 24/7 Cricket Expert</p>
+                </div>
+            </div>
+            <button id="theme-toggle" onclick="toggleDarkMode()" title="Toggle Visual Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <div id="chat-box">
+            <div class="message bot">
+                <p>Howzat! 🏏 Welcome to CreaseAI, your ultimate cricket companion. Ask me anything about cricket history, players, rules, stats, or tournaments like the IPL and World Cup!</p>
+            </div>
+        </div>
+
+        <div class="quick-replies">
+            <button class="quick-btn" onclick="quick('What is the LBW rule in cricket?')">
+                <i class="fas fa-gavel"></i> LBW Rule
+            </button>
+            <button class="quick-btn" onclick="quick('Tell me about the Indian Premier League (IPL)')">
+                <i class="fas fa-fire"></i> IPL Info
+            </button>
+            <button class="quick-btn" onclick="quick('Who has scored the most international centuries?')">
+                <i class="fas fa-trophy"></i> Century Record
+            </button>
+            <button class="quick-btn" onclick="quick('Explain the difference between T20, ODI, and Test matches')">
+                <i class="fas fa-clock"></i> Formats
+            </button>
+        </div>
+
+        <div class="input-area">
+            <input 
+                id="msg" 
+                type="text" 
+                autocomplete="off" 
+                placeholder="Ask about rules, matches, players..." 
+                onkeydown="if(event.key === 'Enter') sendMessage()">
+            <button id="send-btn" onclick="sendMessage()" title="Send Message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="/static/cricket_script.js"></script>
+</body>
+</html>
